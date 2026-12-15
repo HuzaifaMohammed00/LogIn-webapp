@@ -36,4 +36,4 @@ urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     path("", include("signup.urls")),
 ]
-# handler404 = "signup.views.custom_404"
+
