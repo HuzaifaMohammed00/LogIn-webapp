@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Login Mangment System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-square {
+        background: #ffffff;
+        width: 370px;
+        height: 370px; /* مربع متساوي الأضلاع */
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .login-square h2 {
+        text-align: center;
+        color: #1e293b;
+        font-size: 21px;
+        margin-bottom: 22px;
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    form p {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+    label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 5px;
+    }
+   
+    form p:has(input[required]) label::after {
+        content: " *";
+        color: #ef4444;
+        font-weight: bold;
+    }
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 13.5px;
+    }
+    input:focus { border-color: #4f46e5; outline: none; }
+
+
+    ul.errorlist {
+        color: #dc2626;
+        font-size: 12px;
+        list-style: none;
+        background: #fee2e2;
+        padding: 6px 10px;
+        border-radius: 5px;
+        margin: 0;
+    }
+    input[type="submit"] {
+        width: 100%;
+        background-color: #4f46e5;
+        color: white;
+        padding: 11px;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 6px;
+    }
+    input[type="submit"]:hover { background-color: #4338ca; }
+
+    .switch-link {
+        text-align: center;
+        margin-top: 16px;
+        font-size: 13px;
+        color: #64748b;
+    }
+    .switch-link a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .switch-link a:hover { text-decoration: underline; }
+        .login-square {
+        background: #ffffff;
+        width: 370px;
+        min-height: 370px;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;}
+</style>
+{% endblock %}
+
+
+
+{% block content %}
+<div class="login-square">
+    <h2>Welcome Back</h2>
+    <form action="" method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        <input type="submit" value="Login">
+    </form>
+    <div class="switch-link">
+        Don't have an account? <a href="{% url 'signup:signup' %}">Sign Up</a>
+    </div>
+</div>
+{% endblock %}

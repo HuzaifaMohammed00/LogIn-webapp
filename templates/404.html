@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - 404{% endblock %}
+
+{% block extra_css %}
+<style>
+    .error-box {
+        background: #ffffff;
+        width: 400px;
+        height: 360px;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    .error-code {
+        font-size: 64px;
+        font-weight: 800;
+        color: #ef4444;
+        line-height: 1;
+        margin-bottom: 10px;
+    }
+    .error-box h2 { color: #1e293b; font-size: 20px; margin-bottom: 10px; }
+    .error-box p { color: #64748b; font-size: 13.5px; margin-bottom: 22px; }
+    .home-btn {
+        background-color: #4f46e5;
+        color: white;
+        text-decoration: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    .home-btn:hover { background-color: #4338ca; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="error-box">
+    <div class="error-code">404</div>
+    <h2>Page Not Found</h2>
+    <p>Sorry, the page you are looking for does not exist or has been moved.</p>
+    <a href="{% url 'signup:profile' %}" class="home-btn">Back to Home</a>
+</div>
+{% endblock %}
