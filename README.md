@@ -31,15 +31,16 @@ and was reviewed from a security perspective after it was built.
 ### Login page
 <p align="center">
   <img src="screanshots/login.jpg" width="350" alt="Login page">
-
+</p>
 ### SignUp page
+<p align="center">
   <img src="screanshots/signup.jpg" width="350" alt="Sign up page">
+</p>
 
 ### Profile page
-</p>
 <p align="center">
   <img src="screanshots/user.png" width="350" alt="Profile page">
-
+</p>
 ## Security Notes
 - Passwords are hashed by Django's built-in authentication system
 - CSRF protection on all forms; logout is POST-only
