@@ -41,6 +41,7 @@ and was reviewed from a security perspective after it was built.
 <p align="center">
   <img src="screanshots/user.png" width="350" alt="Profile page">
 </p>
+
 ## Security Notes
 - Passwords are hashed by Django's built-in authentication system
 - CSRF protection on all forms; logout is POST-only
