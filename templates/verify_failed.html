@@ -1,0 +1,9 @@
+{% extends "verify_base.html" %}
+
+{% block title %}Invalid Link{% endblock %}
+
+{% block verify_content %}
+<h2 class="error">Invalid Link</h2>
+<p>This activation link is invalid or has expired.</p>
+<a href="{% url 'signup:signup' %}" class="verify-btn">Back to Sign Up</a>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    .verify-box {
+        background: #ffffff;
+        width: 420px;
+        padding: 35px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+    .verify-box h2 {
+        color: #4f46e5;
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+    .verify-box h2.error { color: #dc2626; }
+    .verify-box p {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+    }
+    .verify-btn {
+        display: inline-block;
+        background-color: #4f46e5;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    .verify-btn:hover { background-color: #4338ca; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="verify-box">
+    {% block verify_content %}{% endblock %}
+</div>
+{% endblock %}

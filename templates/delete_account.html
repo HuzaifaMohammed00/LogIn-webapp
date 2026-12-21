@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - Login Management System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+    background-color: #eef2f5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+.delete-card {
+    margin: auto;
+}
+
+        body {
+            background-color: #eef2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .delete-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            padding: 35px 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #dc3545;
+            text-align: center;
+        }
+        .delete-card h2 {
+            color: #1e293b;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        .warning-box {
+            background-color: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .error-msg {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus {
+            border-color: #dc3545;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-delete:hover {
+            background-color: #b91c1c;
+        }
+        .btn-cancel {
+            display: block;
+            background-color: #f1f5f9;
+            color: #334155;
+            text-decoration: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .btn-cancel:hover {
+            background-color: #e2e8f0;
+        }
+        footer {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+        }
+        footer strong { color: #ffffff; }
+        footer .heart { color: #ef4444; }
+    </style>
+</head>
+<body>
+<div class="delete-card">
+    {% if deleted %}
+        <h2 style="color: #16a34a;">Account Deleted</h2>
+        <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; padding: 14px; border-radius: 6px; font-size: 14px; margin-bottom: 20px;">
+            Your account and all associated data have been permanently deleted.
+        </div>
+        <div class="btn-group">
+            <a href="{% url 'signup:login' %}" class="btn-delete" style="background-color: #1e293b; text-decoration: none;">Log In</a>
+            <a href="{% url 'signup:signup' %}" class="btn-cancel">Create New Account</a>
+        </div>
+
+    {% else %}
+        <h2>Are you sure you want to delete your account?</h2>
+        <div class="warning-box">
+            <strong>Warning:</strong> This action is final and cannot be undone. All your data and profile will be permanently deleted.
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-msg">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="password">Enter your password to confirm:</label>
+                <input type="password" name="password" id="password" placeholder="••••••••" required>
+            </div>
+            <div class="btn-group">
+                <button type="submit" class="btn-delete">Yes, delete my account</button>
+                <a href="{% url 'signup:profile' %}" class="btn-cancel">No, return to my profile</a>
+            </div>
+        </form>
+    {% endif %}
+</div>
+
+    <footer>
+        All Rights Reserved &copy; 2026 | Made with <span class="heart">&hearts;</span> by <strong>Huzaifa Mohammed</strong>
+    </footer>
+</body>
+</html>

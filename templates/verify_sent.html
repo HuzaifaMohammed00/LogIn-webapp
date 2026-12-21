@@ -1,0 +1,10 @@
+{% extends "verify_base.html" %}
+
+{% block title %}Check Your Email{% endblock %}
+
+{% block verify_content %}
+<h2>Check Your Email</h2>
+<p>We've sent an activation link to your email address.
+   Open it to activate your account. If you don't see it, check your spam folder.</p>
+<a href="{% url 'signup:login' %}" class="verify-btn">Back to Login</a>
+{% endblock %}

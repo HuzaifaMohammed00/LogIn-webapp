@@ -51,18 +51,19 @@
 <body>
     <header>
         <h1>Login Mangment System</h1>
-        <span>login panal</span>
     </header>
         <header>
         <div>
             {% if user.is_authenticated %}
-                <span style="margin-right: 15px; color: #e2e8f0;">Hi, {{ user.username }}</span>
+                <!-- <span style="margin-right: 15px; color: #e2e8f0;">Hi, {{ user.username }}</span> -->
                 <form action="{% url 'signup:logout' %}" method="post" style="display: inline;">
                     {% csrf_token %}
                     <button type="submit" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-weight: bold;">
                         Logout
                     </button>
                 </form>
+                    <a  style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-weight: bold;" href="{% url 'signup:delete_account' %}" style="color: red;">Delete My Account</a>
+
             {% else %}
                 <span>log in</span>
             {% endif %}
@@ -74,7 +75,7 @@
     </main>
 
     <footer>
-        All Rights Reserved &copy; 2026 | Made with <span class="heart">&hearts;</span> by <strong>Huzaifa Mohamed</strong>
+        All Rights Reserved &copy; 2026 | Made with <span class="heart">&hearts;</span> by <strong>Huzaifa Mohammed</strong>
     </footer>
 </body>
 </html>
