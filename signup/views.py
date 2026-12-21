@@ -6,6 +6,13 @@ from django.contrib.auth.decorators import login_required
 from .models import Profile
 from .forms import profileform
 from django.db import transaction
+from django.core.mail import send_mail
+from django.contrib.auth import get_user_model
+from django.urls import reverse
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from .token import email_verification_token
+from django.contrib import messages
 
 # Create your views here.
 
@@ -18,13 +25,49 @@ def signup(request):
         form = signupform(request.POST)
         if form.is_valid():
             with transaction.atomic():
-                user = form.save()
+                user = form.save(commit=False)
+                user.is_active = False
+                user.save()
                 Profile.objects.create(user=user)
-            login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-            return redirect("signup:profile")
+            send_verification_email(request, user)
+            return redirect("signup:verify_sent")
     else:
         form = signupform()
     return render(request, "signup.html", {"form": form})
+
+
+## verification email
+def send_verification_email(request, user):
+    uid = urlsafe_base64_encode(force_bytes(user.pk))
+    token = email_verification_token.make_token(user)
+    link = request.build_absolute_uri(reverse("signup:verify_email", args=[uid, token]))
+    send_mail(
+        "Verify your email",
+        f"Open this link to activate your account:\n{link}\n\n"
+        "If you did not sign up, ignore this email.",
+        None,
+        [user.email],
+    )
+
+
+def verify_email(request, uidb64, token):
+    User = get_user_model()
+    try:
+        uid = urlsafe_base64_decode(uidb64).decode()
+        user = User.objects.get(pk=uid)
+    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+        user = None
+
+    if user and email_verification_token.check_token(user, token):
+        user.is_active = True
+        user.save()
+        return render(request, "verify_success.html")
+
+    return render(request, "verify_failed.html")
+
+
+def verify_sent(request):
+    return render(request, "verify_sent.html")
 
 
 ## login
@@ -67,3 +110,18 @@ def logoutuser(request):
         logout(request)
         return redirect("signup:login")
     return redirect("signup:profile")
+
+
+@login_required(login_url="signup:login")
+def delete_account(request):
+    if request.method == "POST":
+        password = request.POST.get("password")
+        user = request.user
+        if user.check_password(password):
+            logout(request)
+            user.delete()
+            messages.success(request, "The account deleted successfuly")
+            return render(request, "delete_account.html", {"deleted": True})
+        else:
+            messages.error(request, "The password is wrong,The account is not deleted")
+    return render(request, "delete_account.html")
