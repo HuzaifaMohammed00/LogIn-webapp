@@ -36,14 +36,16 @@ you can try v1 online on a free host <a href="https://huzaifamohammed.pythonanyw
 ### Login page
 <p align="center">
   <img src="screanshots/login.jpg" width="350" alt="Login page">
-
+</p>
 ### SignUp page
+<p align="center">
   <img src="screanshots/signup.jpg" width="350" alt="Sign up page">
+</p>
 
 ### Profile page
-</p>
 <p align="center">
   <img src="screanshots/user.png" width="350" alt="Profile page">
+</p>
 
 ## Security Notes
 - Passwords are hashed by Django's built-in authentication system
@@ -75,6 +77,3 @@ without a full security review.
 ## How to Use it 
 <p>Here there ara all what you need to install this project local</p>
 <a href="/Installations.md"> Instructions
-
-
-
