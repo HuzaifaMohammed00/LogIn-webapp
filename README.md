@@ -10,6 +10,8 @@ and was reviewed from a security perspective after it was built.
 - Backend logic, security review, and configuration: my own work
 - Frontend styling (CSS): AI-assisted and adapted from web resources
 
+you can try v1 online on a free host <a href="https://huzaifamohammed.pythonanywhere.com/">login system</a>
+
 ## Features
 - User registration with email, username, and password validation.
 - Secure login and POST-only logout.
@@ -18,6 +20,9 @@ and was reviewed from a security perspective after it was built.
 - Case-insensitive unique emails.
 - Custom 404 and lockout pages.
 - PostgreSQL database with environment-based configuration.
+- Password reset by email (signed, expiring links)
+- Email verification before account activation
+
 
 
 ## Tech Stack:
@@ -53,6 +58,10 @@ and was reviewed from a security perspective after it was built.
 - No password reset yet
 - No rate limiting on registration
 - Planned for v2.0
+- Emails are printed to the console by default; set SMTP variables in .env to send real emails
+- No "resend verification link" yet
+- No rate limiting on registration and password reset
+
 ## Disclaimer
 This project is for educational purposes. Do not use it in production
 without a full security review.
@@ -66,3 +75,6 @@ without a full security review.
 ## How to Use it 
 <p>Here there ara all what you need to install this project local</p>
 <a href="/Installations.md"> Instructions
+
+
+
